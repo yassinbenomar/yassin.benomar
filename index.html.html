@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humain ou Imitation Parfaite — Yassin Benomar</title>
+<meta name="description" content="Humain ou Imitation Parfaite, le livre de Yassin Benomar.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--noir:#0d0d0d;--blanc:#fafaf8;--creme:#f4f1eb;--accent:#0f1e3c;--or:#c9a84c;--gris:#888;--border:#e0dbd0;--font-titre:'Playfair Display',serif;--font-corps:'DM Sans',sans-serif;}
+body{font-family:var(--font-corps);background:var(--blanc);color:var(--noir);font-size:16px;line-height:1.6;scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,0.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-titre);font-size:1.1rem;font-weight:700;cursor:pointer;line-height:1.2}
+.nav-logo small{display:block;font-size:0.65rem;font-weight:400;font-style:italic;color:var(--gris)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--gris);font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--noir)}
+section{padding:5rem 2rem}
+.container{max-width:900px;margin:0 auto}
+.hero{background:var(--accent);color:var(--blanc);padding:8rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,0.015) 60px,rgba(255,255,255,0.015) 61px);pointer-events:none}
+.hero-tag{display:inline-block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--or);border:1px solid rgba(201,168,76,0.35);padding:0.35rem 1.25rem;border-radius:2rem;margin-bottom:2rem}
+.hero h1{font-family:var(--font-titre);font-size:clamp(2.2rem,6vw,4.2rem);font-weight:700;line-height:1.1;margin-bottom:0.5rem;display:inline}
+.hero h1 em{font-style:italic;color:var(--or)}
+.hero-author{font-size:0.9rem;color:rgba(250,250,248,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;margin-top:0.75rem}
+.hero-desc{font-size:1.05rem;color:rgba(250,250,248,0.65);max-width:480px;margin:0 auto 3rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-or{background:var(--or);color:var(--noir);padding:0.875rem 2.5rem;border:none;border-radius:0.25rem;font-family:var(--font-corps);font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s}
+.btn-or:hover{opacity:0.85}
+.btn-ghost{background:transparent;color:var(--blanc);padding:0.875rem 2.5rem;border:1px solid rgba(250,250,248,0.25);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.85rem;cursor:pointer;transition:background 0.2s}
+.btn-ghost:hover{background:rgba(255,255,255,0.08)}
+.dot-btn{width:10px;height:10px;border:none;border-radius:50%;cursor:pointer;padding:0;display:inline-block;vertical-align:middle;margin-left:8px;flex-shrink:0;transition:opacity 0.2s}
+#admin-dot{background:var(--or);opacity:0.6}
+#admin-dot:hover{opacity:1}
+#dino-dot{background:#aaa;opacity:0.35}
+#dino-dot:hover{opacity:0.7}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--or);font-weight:500;margin-bottom:0.6rem}
+.section-title{font-family:var(--font-titre);font-size:clamp(1.6rem,4vw,2.5rem);font-weight:700;line-height:1.2;margin-bottom:0.75rem}
+.section-sub{color:var(--gris);font-size:0.95rem;max-width:480px}
+.divider{width:40px;height:2px;background:var(--or);margin:1.25rem 0}
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.video-card{background:var(--accent);border-radius:0.5rem;overflow:hidden;cursor:pointer;transition:transform 0.25s}
+.video-card:hover{transform:translateY(-5px)}
+.video-thumb{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0f1e3c,#1a3a6b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.video-thumb img,.video-thumb video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.play-btn{width:54px;height:54px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex-shrink:0}
+.play-btn::after{content:'';width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:18px solid var(--noir);margin-left:5px}
+.video-info{padding:1rem 1.25rem}
+.video-info h4{color:var(--blanc);font-weight:500;margin-bottom:0.2rem;font-size:0.95rem}
+.video-info p{color:rgba(250,250,248,0.45);font-size:0.78rem}
+.extrait-section{background:var(--creme)}
+.extrait-card{background:var(--blanc);border:1px solid var(--border);border-radius:0.5rem;padding:3rem;margin-top:3rem;position:relative;overflow:hidden}
+.extrait-card::before{content:'\201C';font-family:var(--font-titre);font-size:10rem;color:var(--or);opacity:0.1;position:absolute;top:-2rem;left:1rem;line-height:1;pointer-events:none}
+.extrait-text{font-family:var(--font-titre);font-size:1.05rem;line-height:2;color:#333;position:relative;z-index:1;margin-bottom:2rem}
+.extrait-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.commande-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:3rem}
+.livre-cover{aspect-ratio:2/3;max-width:260px;background:linear-gradient(160deg,var(--accent),#1a3a6b);border-radius:0.5rem;box-shadow:16px 20px 50px rgba(0,0,0,0.18);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;color:var(--blanc);text-align:center}
+.cover-line{width:40px;height:2px;background:var(--or);margin:0 auto 1.5rem}
+.cover-titre{font-family:var(--font-titre);font-size:1.1rem;font-style:italic;line-height:1.4;margin-bottom:0.5rem}
+.cover-sep{width:30px;height:1px;background:rgba(255,255,255,0.2);margin:1rem auto}
+.cover-auteur{font-size:0.75rem;color:var(--or);letter-spacing:0.12em;text-transform:uppercase}
+.prix{font-family:var(--font-titre);font-size:2.5rem;font-weight:700;color:var(--accent);margin:1rem 0 0.5rem}
+.prix span{font-size:0.9rem;font-weight:400;color:var(--gris)}
+.format-chips{display:flex;gap:0.75rem;margin:1rem 0 1.75rem;flex-wrap:wrap}
+.chip{padding:0.4rem 1.1rem;border:1px solid var(--border);border-radius:2rem;font-size:0.8rem;color:var(--gris);cursor:pointer;transition:all 0.2s;user-select:none}
+.chip.active,.chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(15,30,60,0.06)}
+.form-row{display:flex;gap:1rem;margin-bottom:0.875rem}
+.form-group{flex:1;display:flex;flex-direction:column;gap:0.35rem}
+.form-group label{font-size:0.72rem;font-weight:500;color:var(--gris);text-transform:uppercase;letter-spacing:0.07em}
+.form-group input{padding:0.7rem 1rem;border:1px solid var(--border);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.9rem;outline:none;transition:border-color 0.2s;background:var(--blanc);color:var(--noir)}
+.form-group input:focus{border-color:var(--accent)}
+.form-mb{margin-bottom:0.875rem}
+.questions-section{background:var(--accent)}
+.questions-section .section-title{color:var(--blanc)}
+.questions-section .section-label{color:var(--or)}
+.questions-section .section-sub{color:rgba(250,250,248,0.55)}
+.questions-section .divider{background:var(--or)}
+.q-form{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0.5rem;padding:2rem;margin-top:3rem}
+.q-form input,.q-form textarea{width:100%;padding:0.8rem 1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.9rem;color:var(--blanc);outline:none;margin-bottom:0.875rem}
+.q-form input::placeholder,.q-form textarea::placeholder{color:rgba(255,255,255,0.25)}
+.q-form textarea{resize:vertical;min-height:100px}
+.stats-section{background:var(--creme)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.stat-card{background:var(--blanc);border:1px solid var(--border);border-radius:0.5rem;padding:1.5rem;text-align:center}
+.stat-num{font-family:var(--font-titre);font-size:2.2rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:0.72rem;color:var(--gris);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.25rem}
+.questions-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.875rem}
+.q-item{background:var(--blanc);border:1px solid var(--border);border-radius:0.5rem;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1.5rem}
+.q-text{flex:2;font-size:0.88rem;color:#333}
+.q-bar-wrap{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.q-bar{height:100%;background:var(--or);border-radius:3px}
+.q-count{font-size:0.8rem;font-weight:500;color:var(--gris);white-space:nowrap;min-width:50px;text-align:right}
+footer{background:var(--noir);color:rgba(250,250,248,0.45);padding:3rem 2rem;text-align:center}
+.footer-logo{font-family:var(--font-titre);font-size:1.25rem;color:var(--blanc);margin-bottom:0.5rem}
+.footer-logo small{display:block;font-size:0.7rem;font-style:italic;color:var(--or);margin-top:0.2rem}
+footer p{font-size:0.8rem;margin-top:0.5rem}
+footer a{color:var(--or);text-decoration:none}
+/* IA */
+#ia-btn{position:fixed;bottom:24px;right:24px;width:52px;height:52px;background:var(--accent);border:none;border-radius:50%;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;z-index:500;transition:transform 0.2s;color:var(--or);font-size:1.4rem}
+#ia-btn:hover{transform:scale(1.08)}
+#ia-chat{display:none;position:fixed;bottom:86px;right:24px;width:320px;background:var(--blanc);border:1px solid var(--border);border-radius:1rem;box-shadow:0 8px 40px rgba(0,0,0,0.15);z-index:500;flex-direction:column;overflow:hidden;max-height:420px}
+#ia-chat.open{display:flex}
+#ia-header{background:var(--accent);padding:0.875rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+#ia-header span{color:var(--blanc);font-weight:500;font-size:0.88rem}
+#ia-header button{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:1.3rem;line-height:1}
+#ia-messages{flex:1;padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.75rem}
+.ia-msg{max-width:85%;padding:0.6rem 0.9rem;border-radius:1rem;font-size:0.85rem;line-height:1.5}
+.ia-msg.bot{background:var(--creme);color:var(--noir);align-self:flex-start;border-bottom-left-radius:0.25rem}
+.ia-msg.user{background:var(--accent);color:var(--blanc);align-self:flex-end;border-bottom-right-radius:0.25rem}
+#ia-input-row{display:flex;gap:0.5rem;padding:0.75rem;border-top:1px solid var(--border)}
+#ia-input{flex:1;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:2rem;font-family:var(--font-corps);font-size:0.85rem;outline:none}
+#ia-send{background:var(--accent);color:var(--blanc);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* DINO */
+#dino-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:600;align-items:center;justify-content:center;flex-direction:column}
+#dino-overlay.open{display:flex}
+#dino-close{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;opacity:0.5;line-height:1}
+#dino-close:hover{opacity:1}
+#dino-canvas{background:#111;border-radius:0.5rem;display:block;max-width:95vw}
+#dino-msg{color:#666;font-size:0.82rem;margin-top:0.875rem;text-align:center}
+/* ADMIN */
+#admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:1000;align-items:center;justify-content:center}
+#admin-overlay.open{display:flex}
+#login-box{background:var(--blanc);border-radius:0.75rem;padding:2.5rem;width:min(360px,95vw);text-align:center}
+#login-box h3{font-family:var(--font-titre);font-size:1.5rem;margin-bottom:0.5rem}
+#login-box p{font-size:0.85rem;color:var(--gris);margin-bottom:1.5rem}
+#mdp-input{width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.9rem;outline:none;margin-bottom:1rem;text-align:center;letter-spacing:0.1em}
+#login-error{color:#c0392b;font-size:0.8rem;margin-bottom:0.75rem;display:none}
+#admin-panel{display:none;background:var(--blanc);border-radius:0.75rem;padding:2rem;width:min(680px,97vw);max-height:93vh;overflow-y:auto}
+#admin-panel h3{font-family:var(--font-titre);font-size:1.4rem;margin-bottom:0.2rem}
+.asub{font-size:0.8rem;color:var(--gris);margin-bottom:1.25rem}
+.atabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;flex-wrap:wrap}
+.atab{padding:0.55rem 1rem;font-size:0.75rem;font-weight:500;color:var(--gris);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.06em}
+.atab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.apanel{display:none}
+.apanel.active{display:block}
+.af{margin-bottom:1rem;display:flex;flex-direction:column;gap:0.35rem}
+.af label{font-size:0.72rem;font-weight:500;color:var(--gris);text-transform:uppercase;letter-spacing:0.06em}
+.af input,.af textarea{padding:0.65rem 0.875rem;border:1px solid var(--border);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.88rem;outline:none;transition:border-color 0.2s;width:100%}
+.af input:focus,.af textarea:focus{border-color:var(--accent)}
+.af textarea{min-height:90px;resize:vertical}
+.arow{display:flex;gap:0.75rem}
+.arow .af{flex:1}
+.asection{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.asection h4{font-size:0.78rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--gris);margin-bottom:0.75rem}
+.btn-save{background:var(--accent);color:var(--blanc);padding:0.75rem 2rem;border:none;border-radius:0.25rem;font-family:var(--font-corps);font-size:0.88rem;font-weight:500;cursor:pointer;transition:opacity 0.2s}
+.btn-save:hover{opacity:0.85}
+.btn-cancel{background:transparent;color:var(--gris);padding:0.75rem 1.5rem;border:1px solid var(--border);border-radius:0.25rem;font-family:var(--font-corps);font-size:0.88rem;cursor:pointer}
+.btn-sm{background:var(--gris);color:#fff;padding:0.4rem 1rem;border:none;border-radius:0.25rem;font-size:0.78rem;cursor:pointer;font-family:var(--font-corps)}
+.save-bar{position:sticky;bottom:0;background:var(--blanc);border-top:1px solid var(--border);padding:1rem 0 0;display:flex;gap:0.75rem;align-items:center;margin-top:1rem}
+.save-ok{color:#27ae60;font-size:0.82rem;font-weight:500;display:none}
+.card-info{background:var(--creme);border:1px solid var(--border);border-radius:0.35rem;padding:0.75rem 1rem;font-size:0.82rem;margin-bottom:0.6rem}
+.card-info strong{display:block;margin-bottom:0.2rem;color:var(--noir)}
+.card-info span{color:var(--gris)}
+.upload-zone{border:2px dashed var(--border);border-radius:0.5rem;padding:1.25rem;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-top:0.35rem}
+.upload-zone:hover{border-color:var(--accent)}
+.upload-zone input{display:none}
+.upload-zone p{font-size:0.82rem;color:var(--gris)}
+.color-row{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:0.5rem}
+.color-item{display:flex;flex-direction:column;align-items:center;gap:0.4rem;font-size:0.72rem;color:var(--gris);text-align:center}
+.color-item input[type=color]{width:46px;height:46px;border:1px solid var(--border);border-radius:0.35rem;cursor:pointer;padding:2px;background:none}
+@media(max-width:640px){.commande-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.form-row{flex-direction:column}.q-item{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Humain ou Imitation Parfaite
+    <small>Yassin Benomar</small>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#videos">Vidéos</a></li>
+    <li><a href="#extrait">Extrait</a></li>
+    <li><a href="#commander">Commander</a></li>
+    <li><a href="#questions">Questions</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="accueil">
+  <div class="container">
+    <div class="hero-tag">Disponible maintenant</div>
+    <div style="margin-bottom:0.5rem">
+      <h1 id="h-titre"><em>Humain</em> ou Imitation Parfaite</h1>
+      <button id="admin-dot" class="dot-btn" onclick="ouvrirAdmin()" title="Mon espace"></button>
+      <button id="dino-dot" class="dot-btn" onclick="ouvrirDino()" title="?"></button>
+    </div>
+    <p class="hero-author">— Yassin Benomar</p>
+    <p class="hero-desc" id="h-accroche">Une œuvre qui interroge ce qui nous rend véritablement humains, à l'ère des intelligences artificielles et des masques sociaux.</p>
+    <div class="hero-btns">
+      <button class="btn-or" onclick="document.getElementById('commander').scrollIntoView({behavior:'smooth'})">Commander le livre</button>
+      <button class="btn-ghost" onclick="document.getElementById('extrait').scrollIntoView({behavior:'smooth'})">Lire un extrait</button>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="section-label">Vidéos &amp; Photos</div>
+    <h2 class="section-title">Découvrez le livre</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Présentations, lectures et coulisses de l'écriture.</p>
+    <div class="videos-grid">
+      <div class="video-card" onclick="clicVideo(1)">
+        <div class="video-thumb" id="vt1"><div class="play-btn"></div></div>
+        <div class="video-info"><h4 id="v1-titre">Présentation du livre</h4><p id="v1-duree">3 min · Introduction</p></div>
+      </div>
+      <div class="video-card" onclick="clicVideo(2)">
+        <div class="video-thumb" id="vt2"><div class="play-btn"></div></div>
+        <div class="video-info"><h4 id="v2-titre">Lecture du premier chapitre</h4><p id="v2-duree">8 min · Extrait</p></div>
+      </div>
+      <div class="video-card" onclick="clicVideo(3)">
+        <div class="video-thumb" id="vt3"><div class="play-btn"></div></div>
+        <div class="video-info"><h4 id="v3-titre">Message de l'auteur</h4><p id="v3-duree">5 min · Personnel</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="extrait-section" id="extrait">
+  <div class="container">
+    <div class="section-label">Extrait</div>
+    <h2 class="section-title">Les premières pages</h2>
+    <div class="divider"></div>
+    <div class="extrait-card">
+      <p class="extrait-text" id="e-texte">Ici, collez le début de votre livre depuis votre espace personnel. Les premières lignes qui donneront envie aux lecteurs de commander.</p>
+      <div class="extrait-footer">
+        <span id="e-source">— Chapitre 1, page 1</span>
+        <button class="btn-or" style="padding:0.6rem 1.5rem;font-size:0.78rem" onclick="document.getElementById('commander').scrollIntoView({behavior:'smooth'})">Lire la suite →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commander">
+  <div class="container">
+    <div class="section-label">Commander</div>
+    <h2 class="section-title">Obtenir votre exemplaire</h2>
+    <div class="divider"></div>
+    <div class="commande-grid">
+      <div style="display:flex;justify-content:center">
+        <div class="livre-cover">
+          <div class="cover-line"></div>
+          <div class="cover-titre" id="c-titre-cover">Humain ou Imitation Parfaite</div>
+          <div class="cover-sep"></div>
+          <div class="cover-auteur">Yassin Benomar</div>
+          <div class="cover-line" style="margin-top:1.5rem;margin-bottom:0"></div>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--gris);font-size:0.82rem;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em">Format</p>
+        <div class="format-chips">
+          <div class="chip active" id="chip-papier" onclick="selectChip('papier')">Livre papier</div>
+          <div class="chip" id="chip-num" onclick="selectChip('num')">Numérique PDF</div>
+          <div class="chip" id="chip-pack" onclick="selectChip('pack')">Pack les deux</div>
+        </div>
+        <div class="prix" id="prix-display">18,00 <span>€ · papier</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" id="c-prenom" placeholder="Votre prénom"></div>
+          <div class="form-group"><label>Nom</label><input type="text" id="c-nom" placeholder="Votre nom"></div>
+        </div>
+        <div class="form-group form-mb"><label>Email</label><input type="email" id="c-email" placeholder="votre@email.fr"></div>
+        <div class="form-group form-mb"><label>Adresse de livraison</label><input type="text" id="c-adresse" placeholder="Rue, code postal, ville"></div>
+        <button class="btn-or" style="width:100%;padding:1rem" onclick="commanderLivre()">Confirmer la commande</button>
+        <p style="font-size:0.72rem;color:var(--gris);margin-top:0.75rem;text-align:center">Paiement sécurisé · Livraison sous 5–7 jours ouvrés</p>
+        <p id="cmd-confirm" style="display:none;text-align:center;color:#27ae60;font-size:0.85rem;margin-top:0.5rem">✓ Commande reçue !</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="questions-section" id="questions">
+  <div class="container">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Posez vos questions</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Une question sur le livre ou l'auteur ? Écrivez-la ici.</p>
+    <div class="q-form">
+      <input type="text" placeholder="Votre prénom (optionnel)" id="q-name">
+      <textarea placeholder="Votre question…" id="q-textarea"></textarea>
+      <button class="btn-or" style="width:100%;padding:0.9rem" onclick="envoyerQuestion()">Envoyer ma question</button>
+      <p id="q-confirm" style="display:none;color:var(--or);font-size:0.85rem;text-align:center;margin-top:0.75rem">Merci ! Question bien reçue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section" id="statistiques">
+  <div class="container">
+    <div class="section-label">Statistiques</div>
+    <h2 class="section-title">Les questions les plus posées</h2>
+    <div class="divider"></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="total-q">0</div><div class="stat-label">Questions reçues</div></div>
+      <div class="stat-card"><div class="stat-num" id="total-cmd">0</div><div class="stat-label">Commandes</div></div>
+      <div class="stat-card"><div class="stat-num" id="total-vues">0</div><div class="stat-label">Visites</div></div>
+    </div>
+    <div class="questions-list" id="questions-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Humain ou Imitation Parfaite<small>par Yassin Benomar</small></div>
+  <p>© 2026 — <a href="#questions">Contact</a> · <a href="mailto:yassin.benomar140510@gmail.com" ondblclick="event.preventDefault();ouvrirAdmin()">yassin.benomar140510@gmail.com</a></p>
+</footer>
+
+<!-- BOUTON IA -->
+<button id="ia-btn" onclick="toggleIA()">💬</button>
+<div id="ia-chat">
+  <div id="ia-header">
+    <span>💬 Assistant du livre</span>
+    <button onclick="toggleIA()">×</button>
+  </div>
+  <div id="ia-messages">
+    <div class="ia-msg bot">Bonjour ! Je suis l'assistant du livre <em>Humain ou Imitation Parfaite</em>. Posez-moi vos questions sur le livre ou les commandes !</div>
+  </div>
+  <div id="ia-input-row">
+    <input type="text" id="ia-input" placeholder="Votre question…" onkeydown="if(event.key==='Enter')envoyerIA()">
+    <button id="ia-send" onclick="envoyerIA()">↑</button>
+  </div>
+</div>
+
+<!-- JEU DINO -->
+<div id="dino-overlay">
+  <button id="dino-close" onclick="fermerDino()">×</button>
+  <canvas id="dino-canvas" width="600" height="190"></canvas>
+  <p id="dino-msg">Appuie sur ESPACE ou clique pour sauter · Évite les obstacles !</p>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-overlay">
+  <div id="login-box">
+    <h3>Mon espace</h3>
+    <p>Entrez votre mot de passe pour accéder à l'administration</p>
+    <input type="password" id="mdp-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')verifierMdp()">
+    <p id="login-error">Mot de passe incorrect.</p>
+    <button class="btn-save" style="width:100%" onclick="verifierMdp()">Accéder à mon espace</button>
+  </div>
+
+  <div id="admin-panel">
+    <h3>Mon espace personnel</h3>
+    <p class="asub">Bonjour Yassin — modifiez votre site ici, puis cliquez sur Enregistrer.</p>
+    <div class="atabs">
+      <button class="atab active" onclick="switchTab('contenu',this)">Contenu</button>
+      <button class="atab" onclick="switchTab('medias',this)">Vidéos &amp; Photos</button>
+      <button class="atab" onclick="switchTab('couleurs',this)">Couleurs</button>
+      <button class="atab" onclick="switchTab('commandes',this)">Commandes <span id="badge-cmd" style="background:var(--or);color:var(--noir);font-size:0.65rem;padding:1px 7px;border-radius:2rem;margin-left:3px">0</span></button>
+      <button class="atab" onclick="switchTab('qv',this)">Questions <span id="badge-qv" style="background:var(--or);color:var(--noir);font-size:0.65rem;padding:1px 7px;border-radius:2rem;margin-left:3px">0</span></button>
+    </div>
+
+    <div class="apanel active" id="tab-contenu">
+      <div class="asection">
+        <h4>Page d'accueil</h4>
+        <div class="af"><label>Titre du livre</label><input type="text" id="a-titre"></div>
+        <div class="af"><label>Phrase d'accroche</label><textarea id="a-accroche"></textarea></div>
+      </div>
+      <div class="asection">
+        <h4>Extrait du livre</h4>
+        <div class="af"><label>Texte de l'extrait</label><textarea id="a-extrait" style="min-height:160px"></textarea></div>
+        <div class="af"><label>Source</label><input type="text" id="a-source"></div>
+      </div>
+      <div class="asection">
+        <h4>Prix</h4>
+        <div class="arow">
+          <div class="af"><label>Papier (€)</label><input type="text" id="a-prix-papier"></div>
+          <div class="af"><label>PDF (€)</label><input type="text" id="a-prix-num"></div>
+          <div class="af"><label>Pack (€)</label><input type="text" id="a-prix-pack"></div>
+        </div>
+      </div>
+      <div class="asection">
+        <h4>Questions populaires affichées dans les stats</h4>
+        <div id="admin-q-list" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.75rem"></div>
+        <button class="btn-sm" onclick="ajouterQ()">+ Ajouter une question</button>
+      </div>
+    </div>
+
+    <div class="apanel" id="tab-medias">
+      <div id="medias-content"></div>
+    </div>
+
+    <div class="apanel" id="tab-couleurs">
+      <div class="asection">
+        <h4>Personnaliser les couleurs du site</h4>
+        <p style="font-size:0.82rem;color:var(--gris);margin-bottom:1rem">Les changements s'affichent en direct. Cliquez sur Enregistrer pour les conserver.</p>
+        <div class="color-row">
+          <div class="color-item"><input type="color" id="c-accent" oninput="previewColor('accent',this.value)"><span>Fond principal</span></div>
+          <div class="color-item"><input type="color" id="c-or" oninput="previewColor('or',this.value)"><span>Couleur dorée</span></div>
+          <div class="color-item"><input type="color" id="c-creme" oninput="previewColor('creme',this.value)"><span>Fond crème</span></div>
+          <div class="color-item"><input type="color" id="c-noir" oninput="previewColor('noir',this.value)"><span>Texte</span></div>
+          <div class="color-item"><input type="color" id="c-blanc" oninput="previewColor('blanc',this.value)"><span>Fond blanc</span></div>
+        </div>
+        <button onclick="resetCouleurs()" style="margin-top:1.25rem;background:#888;color:#fff;border:none;padding:0.5rem 1.25rem;border-radius:0.25rem;cursor:pointer;font-size:0.82rem">Réinitialiser les couleurs par défaut</button>
+      </div>
+    </div>
+
+    <div class="apanel" id="tab-commandes">
+      <h4 style="font-size:0.78rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--gris);margin-bottom:0.75rem">Commandes reçues</h4>
+      <div id="admin-commandes"></div>
+    </div>
+
+    <div class="apanel" id="tab-qv">
+      <h4 style="font-size:0.78rem;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--gris);margin-bottom:0.75rem">Questions des visiteurs</h4>
+      <div id="admin-qv"></div>
+    </div>
+
+    <div class="save-bar">
+      <button class="btn-save" onclick="sauvegarder()">💾 Enregistrer les modifications</button>
+      <button class="btn-cancel" onclick="fermerAdmin()">Fermer</button>
+      <span class="save-ok" id="save-ok">✓ Modifications enregistrées !</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const MDP='Nutella.14=';
+let data={
+  titre:'Humain ou Imitation Parfaite',
+  accroche:"Une œuvre qui interroge ce qui nous rend véritablement humains, à l'ère des intelligences artificielles et des masques sociaux.",
+  extrait:"Ici, collez le début de votre livre depuis votre espace personnel. Les premières lignes qui donneront envie aux lecteurs de commander.",
+  source:'— Chapitre 1, page 1',
+  prixPapier:'18,00',prixNum:'9,90',prixPack:'24,00',
+  v1t:'Présentation du livre',v1d:'3 min · Introduction',v1url:'',v1media:'',
+  v2t:'Lecture du premier chapitre',v2d:'8 min · Extrait',v2url:'',v2media:'',
+  v3t:"Message de l'auteur",v3d:'5 min · Personnel',v3url:'',v3media:'',
+  questions:[{texte:'Quand sort le tome 2 ?',nb:88},{texte:'Le livre est-il disponible en librairie ?',nb:72},{texte:'Y a-t-il une version audio ?',nb:55},{texte:"L'auteur fait-il des dédicaces ?",nb:40},{texte:'Est-ce basé sur une histoire vraie ?',nb:32}],
+  couleurs:{accent:'#0f1e3c',or:'#c9a84c',creme:'#f4f1eb',noir:'#0d0d0d',blanc:'#fafaf8'},
+  totalQ:0,totalCmd:0,vues:0,commandes:[],questionsVisiteurs:[]
+};
+
+function charger(){try{const s=localStorage.getItem('yb_site');if(s)data={...data,...JSON.parse(s)};}catch(e){}}
+function sauvegarderLS(){try{localStorage.setItem('yb_site',JSON.stringify(data));}catch(e){}}
+function appliquerCouleurs(){const r=document.documentElement.style;Object.entries(data.couleurs||{}).forEach(([k,v])=>r.setProperty('--'+k,v));}
+
+function appliquer(){
+  document.getElementById('h-titre').innerHTML='<em>'+data.titre.split(' ')[0]+'</em> '+data.titre.split(' ').slice(1).join(' ');
+  document.getElementById('h-accroche').textContent=data.accroche;
+  document.getElementById('e-texte').innerHTML=data.extrait.replace(/\n/g,'<br>');
+  document.getElementById('e-source').textContent=data.source;
+  document.getElementById('c-titre-cover').textContent=data.titre;
+  for(let i=1;i<=3;i++){
+    document.getElementById('v'+i+'-titre').textContent=data['v'+i+'t'];
+    document.getElementById('v'+i+'-duree').textContent=data['v'+i+'d'];
+    const thumb=document.getElementById('vt'+i);
+    const media=data['v'+i+'media'];
+    if(media){
+      const isV=media.startsWith('data:video');
+      thumb.innerHTML=`${isV?`<video src="${media}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:`<img src="${media}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`}<div class="play-btn" style="position:relative;z-index:1"></div>`;
+    }
+  }
+  majPrix();afficherQuestions();appliquerCouleurs();
+  document.getElementById('total-q').textContent=data.totalQ+(data.questions||[]).reduce((a,b)=>a+b.nb,0);
+  document.getElementById('total-cmd').textContent=data.totalCmd;
+  document.getElementById('total-vues').textContent=data.vues;
+}
+
+let formatActif='papier';
+function selectChip(id){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));document.getElementById('chip-'+id).classList.add('active');formatActif=id;majPrix();}
+function majPrix(){const p={papier:data.prixPapier+' <span>€ · papier</span>',num:data.prixNum+' <span>€ · PDF</span>',pack:data.prixPack+' <span>€ · pack</span>'};document.getElementById('prix-display').innerHTML=p[formatActif];}
+
+function afficherQuestions(){
+  const max=(data.questions||[]).reduce((a,b)=>Math.max(a,b.nb),1);
+  document.getElementById('questions-list').innerHTML=(data.questions||[]).map(q=>`<div class="q-item"><div class="q-text">${q.texte}</div><div class="q-bar-wrap"><div class="q-bar" style="width:${Math.round(q.nb/max*100)}%"></div></div><div class="q-count">${q.nb} fois</div></div>`).join('');
+}
+
+function commanderLivre(){
+  const p=document.getElementById('c-prenom').value.trim();
+  const n=document.getElementById('c-nom').value.trim();
+  const e=document.getElementById('c-email').value.trim();
+  const a=document.getElementById('c-adresse').value.trim();
+  if(!p||!e){alert('Merci de renseigner votre prénom et email.');return;}
+  const date=new Date().toLocaleDateString('fr-FR')+' '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  data.commandes.unshift({prenom:p,nom:n,email:e,adresse:a,format:formatActif,date});
+  data.totalCmd++;sauvegarderLS();
+  document.getElementById('total-cmd').textContent=data.totalCmd;
+  document.getElementById('cmd-confirm').style.display='block';
+  ['c-prenom','c-nom','c-email','c-adresse'].forEach(id=>document.getElementById(id).value='');
+  setTimeout(()=>document.getElementById('cmd-confirm').style.display='none',5000);
+}
+
+function envoyerQuestion(){
+  const q=document.getElementById('q-textarea').value.trim();if(!q)return;
+  const nom=document.getElementById('q-name').value.trim()||'Anonyme';
+  const date=new Date().toLocaleDateString('fr-FR')+' '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  data.questionsVisiteurs.unshift({nom,question:q,date});data.totalQ++;sauvegarderLS();
+  document.getElementById('total-q').textContent=data.totalQ+(data.questions||[]).reduce((a,b)=>a+b.nb,0);
+  document.getElementById('q-confirm').style.display='block';
+  document.getElementById('q-textarea').value='';document.getElementById('q-name').value='';
+  setTimeout(()=>document.getElementById('q-confirm').style.display='none',4000);
+}
+
+function clicVideo(i){
+  const url=data['v'+i+'url'];
+  if(url)window.open(url,'_blank');
+  else alert('Ajoutez le lien de cette vidéo dans votre espace personnel → onglet Vidéos & Photos.');
+}
+
+// ADMIN
+function ouvrirAdmin(){
+  document.getElementById('admin-overlay').classList.add('open');
+  document.getElementById('login-box').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('mdp-input').value='';
+  document.getElementById('login-error').style.display='none';
+}
+function fermerAdmin(){document.getElementById('admin-overlay').classList.remove('open');}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)fermerAdmin();});
+document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.key==='y'){e.preventDefault();ouvrirAdmin();}});
+
+function verifierMdp(){
+  if(document.getElementById('mdp-input').value===MDP){
+    document.getElementById('login-box').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    remplirAdmin();
+  } else {
+    document.getElementById('login-error').style.display='block';
+    document.getElementById('mdp-input').value='';
+  }
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function remplirAdmin(){
+  document.getElementById('a-titre').value=data.titre;
+  document.getElementById('a-accroche').value=data.accroche;
+  document.getElementById('a-extrait').value=data.extrait;
+  document.getElementById('a-source').value=data.source;
+  document.getElementById('a-prix-papier').value=data.prixPapier;
+  document.getElementById('a-prix-num').value=data.prixNum;
+  document.getElementById('a-prix-pack').value=data.prixPack;
+  const c=data.couleurs||{};
+  ['accent','or','creme','noir','blanc'].forEach(k=>{const el=document.getElementById('c-'+k);if(el&&c[k])el.value=c[k];});
+  afficherAdminQ();
+  genMediasPanel();
+  afficherCommandes();
+  afficherQV();
+}
+
+function afficherAdminQ(){
+  document.getElementById('admin-q-list').innerHTML=(data.questions||[]).map((q,i)=>`
+    <div style="display:flex;gap:0.5rem;align-items:center">
+      <input type="text" value="${q.texte}" style="flex:2;padding:0.45rem 0.7rem;border:1px solid #ddd;border-radius:0.25rem;font-size:0.82rem" onchange="data.questions[${i}].texte=this.value">
+      <input type="number" value="${q.nb}" min="0" style="width:65px;padding:0.45rem;border:1px solid #ddd;border-radius:0.25rem;font-size:0.82rem;text-align:center" onchange="data.questions[${i}].nb=parseInt(this.value)||0">
+      <button onclick="data.questions.splice(${i},1);afficherAdminQ()" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:1.2rem;padding:0">×</button>
+    </div>`).join('');
+}
+function ajouterQ(){data.questions.push({texte:'Nouvelle question',nb:1});afficherAdminQ();}
+
+function genMediasPanel(){
+  let html='';
+  for(let i=1;i<=3;i++){
+    html+=`<div class="asection"><h4>Vidéo / Photo ${i}</h4>
+      <div class="af"><label>Titre</label><input type="text" id="a-v${i}t" value="${data['v'+i+'t']}"></div>
+      <div class="af"><label>Durée / type</label><input type="text" id="a-v${i}d" value="${data['v'+i+'d']}"></div>
+      <div class="af"><label>Lien YouTube (optionnel)</label><input type="text" id="a-v${i}url" value="${data['v'+i+'url']||''}" placeholder="https://youtube.com/watch?v=..."></div>
+      <div class="af"><label>Ou importer une image / vidéo</label>
+        <div class="upload-zone" onclick="document.getElementById('up${i}').click()">
+          <input type="file" id="up${i}" accept="image/*,video/*" onchange="importMedia(${i},this)">
+          <p>📁 Cliquer pour choisir un fichier depuis votre ordinateur</p>
+        </div>
+        <div id="prev${i}" style="margin-top:0.5rem">${data['v'+i+'media']?`<img src="${data['v'+i+'media']}" style="width:100%;max-height:80px;object-fit:cover;border-radius:0.25rem">`:''}</div>
+      </div>
+    </div>`;
+  }
+  document.getElementById('medias-content').innerHTML=html;
+}
+
+function importMedia(i,input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    data['v'+i+'media']=e.target.result;
+    const p=document.getElementById('prev'+i);
+    p.innerHTML=file.type.startsWith('video')?`<video src="${e.target.result}" style="width:100%;max-height:80px;border-radius:0.25rem" controls></video>`:`<img src="${e.target.result}" style="width:100%;max-height:80px;object-fit:cover;border-radius:0.25rem">`;
+    appliquer();
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewColor(k,v){document.documentElement.style.setProperty('--'+k,v);if(!data.couleurs)data.couleurs={};data.couleurs[k]=v;}
+function resetCouleurs(){const def={accent:'#0f1e3c',or:'#c9a84c',creme:'#f4f1eb',noir:'#0d0d0d',blanc:'#fafaf8'};data.couleurs=def;Object.entries(def).forEach(([k,v])=>{document.documentElement.style.setProperty('--'+k,v);const el=document.getElementById('c-'+k);if(el)el.value=v;});}
+
+function afficherCommandes(){
+  const cmds=data.commandes||[];
+  document.getElementById('badge-cmd').textContent=cmds.length;
+  document.getElementById('admin-commandes').innerHTML=cmds.length?cmds.map(c=>`<div class="card-info"><strong>${c.prenom} ${c.nom} — Format : ${c.format}</strong><span>${c.email}${c.adresse?' · '+c.adresse:''} · ${c.date}</span></div>`).join(''):'<p style="font-size:0.82rem;color:var(--gris);font-style:italic">Aucune commande pour l\'instant.</p>';
+}
+
+function afficherQV(){
+  const qs=data.questionsVisiteurs||[];
+  document.getElementById('badge-qv').textContent=qs.length;
+  document.getElementById('admin-qv').innerHTML=qs.length?qs.map(q=>`<div class="card-info"><strong>${q.nom} — ${q.date}</strong><span>${q.question}</span></div>`).join(''):'<p style="font-size:0.82rem;color:var(--gris);font-style:italic">Aucune question pour l\'instant.</p>';
+}
+
+function sauvegarder(){
+  data.titre=document.getElementById('a-titre').value;
+  data.accroche=document.getElementById('a-accroche').value;
+  data.extrait=document.getElementById('a-extrait').value;
+  data.source=document.getElementById('a-source').value;
+  data.prixPapier=document.getElementById('a-prix-papier').value;
+  data.prixNum=document.getElementById('a-prix-num').value;
+  data.prixPack=document.getElementById('a-prix-pack').value;
+  for(let i=1;i<=3;i++){
+    const vt=document.getElementById('a-v'+i+'t');
+    const vd=document.getElementById('a-v'+i+'d');
+    const vu=document.getElementById('a-v'+i+'url');
+    if(vt)data['v'+i+'t']=vt.value;
+    if(vd)data['v'+i+'d']=vd.value;
+    if(vu)data['v'+i+'url']=vu.value;
+  }
+  sauvegarderLS();appliquer();
+  const ok=document.getElementById('save-ok');ok.style.display='inline';
+  setTimeout(()=>ok.style.display='none',2500);
+}
+
+// IA
+function toggleIA(){const c=document.getElementById('ia-chat');c.classList.toggle('open');if(c.classList.contains('open'))document.getElementById('ia-input').focus();}
+
+async function envoyerIA(){
+  const input=document.getElementById('ia-input');
+  const msg=input.value.trim();if(!msg)return;
+  input.value='';
+  ajouterMsg(msg,'user');
+  const typing=ajouterMsg('…','bot');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:`Tu es l'assistant du livre "Humain ou Imitation Parfaite" de Yassin Benomar. Tu réponds aux questions des visiteurs sur le livre et les commandes. Tu es chaleureux, concis et tu parles uniquement en français. Si tu ne sais pas quelque chose, invite à contacter l'auteur via le formulaire.`,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const d=await res.json();
+    typing.textContent=d.content&&d.content[0]?d.content[0].text:"Je suis désolé, je ne peux pas répondre maintenant. Utilisez le formulaire de questions.";
+  }catch(e){typing.textContent="Je suis momentanément indisponible. Utilisez le formulaire de questions pour contacter Yassin directement.";}
+  document.getElementById('ia-messages').scrollTop=9999;
+}
+
+function ajouterMsg(texte,type){
+  const el=document.createElement('div');el.className='ia-msg '+type;el.textContent=texte;
+  const msgs=document.getElementById('ia-messages');msgs.appendChild(el);msgs.scrollTop=9999;return el;
+}
+
+// DINO
+let dinoRAF=null,dinoRunning=false;
+const DC={W:600,H:190,ground:155};
+let dino,obstacles,score,speed,frameN,nextObs,dead;
+
+function initDino(){
+  dino={x:55,y:DC.ground-38,w:28,h:38,vy:0,onGround:true};
+  obstacles=[];score=0;speed=3.5;frameN=0;nextObs=90;dead=false;
+}
+
+function ouvrirDino(){
+  document.getElementById('dino-overlay').classList.add('open');
+  initDino();
+  if(!dinoRunning){dinoRunning=true;dinoLoop();}
+}
+function fermerDino(){document.getElementById('dino-overlay').classList.remove('open');dinoRunning=false;if(dinoRAF)cancelAnimationFrame(dinoRAF);}
+
+function dinoJump(){
+  if(dead){initDino();return;}
+  if(dino.onGround)dino.vy=-13;
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'&&document.getElementById('dino-overlay').classList.contains('open')){e.preventDefault();dinoJump();}
+});
+document.getElementById('dino-canvas').addEventListener('click',dinoJump);
+document.getElementById('dino-canvas').addEventListener('touchstart',function(e){e.preventDefault();dinoJump();});
+
+function dinoLoop(){
+  if(!dinoRunning)return;
+  dinoRAF=requestAnimationFrame(dinoLoop);
+  const canvas=document.getElementById('dino-canvas');
+  const ctx=canvas.getContext('2d');
+  if(!dead){
+    frameN++;score++;speed=3.5+score/800;
+    dino.vy+=0.75;dino.y+=dino.vy;
+    if(dino.y>=DC.ground-dino.h){dino.y=DC.ground-dino.h;dino.vy=0;dino.onGround=true;}else dino.onGround=false;
+    nextObs--;
+    if(nextObs<=0){const h=28+Math.random()*32;obstacles.push({x:DC.W,y:DC.ground-h,w:16,h});nextObs=70+Math.random()*70;}
+    obstacles=obstacles.filter(o=>o.x>-20);
+    obstacles.forEach(o=>o.x-=speed);
+    for(const o of obstacles){if(dino.x+dino.w-5>o.x&&dino.x+5<o.x+o.w&&dino.y+dino.h-3>o.y)dead=true;}
+  }
+  // Draw
+  ctx.fillStyle='#111';ctx.fillRect(0,0,DC.W,DC.H);
+  ctx.fillStyle='#2a2a2a';ctx.fillRect(0,DC.ground,DC.W,DC.H-DC.ground);
+  ctx.fillStyle='#333';ctx.fillRect(0,DC.ground,DC.W,2);
+  // dino
+  ctx.fillStyle=dead?'#e74c3c':'#c9a84c';
+  ctx.fillRect(dino.x,dino.y,dino.w,dino.h);
+  ctx.fillStyle='#111';ctx.fillRect(dino.x+dino.w-8,dino.y+6,5,5);
+  ctx.fillStyle='#c9a84c';ctx.fillRect(dino.x+dino.w-2,dino.y+10,6,3);
+  // obstacles
+  ctx.fillStyle='#5dade2';
+  obstacles.forEach(o=>ctx.fillRect(o.x,o.y,o.w,o.h));
+  // score
+  ctx.fillStyle='#555';ctx.font='13px monospace';ctx.textAlign='left';
+  ctx.fillText('Score: '+Math.floor(score/5),12,22);
+  if(dead){
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,DC.W,DC.H);
+    ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='center';
+    ctx.fillText('GAME OVER',DC.W/2,82);
+    ctx.font='14px sans-serif';ctx.fillStyle='#aaa';
+    ctx.fillText('Score : '+Math.floor(score/5),DC.W/2,108);
+    ctx.fillText('Cliquez ou ESPACE pour rejouer',DC.W/2,132);
+    ctx.textAlign='left';
+  }
+}
+
+// INIT
+charger();data.vues++;sauvegarderLS();appliquer();
+</script>
+</body>
+</html>
